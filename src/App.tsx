@@ -1,122 +1,23 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
-export default App
+import {useEffect,useState} from 'react';
+import {languages,levels,curriculum} from './curriculum';
+import {load,save,speak,recognition,defaults} from './services';
+import type {Profile} from './services';
+const modules=[['home','⌂','Home','Accueil'],['dashboard','▦','Dashboard','Tableau de bord'],['lessons','▤','Lessons','Leçons'],['vocabulary','◇','Vocabulary','Vocabulaire'],['grammar','✎','Grammar','Grammaire'],['listening','♫','Listening','Écoute'],['speaking','◉','Speaking','Expression orale'],['assessment','✓','Assessment','Évaluation'],['tutor','✦','AI Tutor demo','Tuteur démo'],['progress','▥','My progress','Mes progrès'],['settings','⚙','Settings','Paramètres']];
+export default function App(){const [p,setP]=useState(load);const [page,setPage]=useState('home');const [idx,setIdx]=useState(0);const [word,setWord]=useState(0);const [flip,setFlip]=useState(false);const [choice,setChoice]=useState<number|null>(null);const [answers,setAnswers]=useState<Record<string,number>>({});const [result,setResult]=useState<number|null>(null);const [transcript,setTranscript]=useState('');const [notice,setNotice]=useState('');const [recording,setRecording]=useState(false);const [message,setMessage]=useState('');const [chat,setChat]=useState<{role:string;text:string}[]>([]);const fr=p.ui==='fr';const t=(a:string,b:string)=>fr?b:a;const course=curriculum[p.target]||[];const lesson=course[idx]||course[0];const count=course.filter(l=>p.completed.includes(l.id)).length;const name=languages.find(l=>l[0]===p.target)?.[1];const available=!!lesson&&p.level==='A1';
+useEffect(()=>{save(p);document.documentElement.lang=p.ui;document.documentElement.dataset.theme=p.dark?'dark':'light'},[p]);
+function update(x:Partial<Profile>){setP(old=>({...old,...x}))}function reset(){setIdx(0);setWord(0);setFlip(false);setChoice(null);setAnswers({});setResult(null);setTranscript('');setNotice('');setChat([])}function target(code:string){update({target:code});reset()}function go(id:string){setPage(id);setNotice('');window.scrollTo(0,0)}function selectLesson(i:number){setIdx(i);setWord(0);setFlip(false);setChoice(null);setTranscript('');setNotice('')}function audio(s:string){if(!speak(s,p.target))setNotice(t('Speech synthesis is unavailable.','Synthèse vocale indisponible.'))}function complete(){if(lesson) setP(old=>({...old,completed:[...new Set([...old.completed,lesson.id])]}))}function listen(){const r=recognition();if(!r){setNotice(t('Speech recognition is unavailable. Type your practice phrase instead.','Reconnaissance indisponible. Saisissez la phrase.'));return}r.lang=p.target==='fr'?'fr-FR':'en-GB';r.onresult=e=>setTranscript(e.results[0][0].transcript);r.onerror=e=>{setNotice(e.error);setRecording(false)};r.onend=()=>setRecording(false);try{r.start();setRecording(true)}catch{setNotice('Microphone unavailable')}}
+function send(){if(!message.trim()||!lesson)return;const m=message.trim();const lower=m.toLowerCase();const reply=/hello|bonjour|salut|hi\b/.test(lower)?lesson.phrase:/grammar|grammaire/.test(lower)?t(lesson.grammar,lesson.grammarFr):/word|vocab|mot/.test(lower)?lesson.words.map(w=>w.join(' — ')).join('\n'):t('Try this model sentence: ','Essayez cette phrase : ')+lesson.phrase;setChat(c=>[...c,{role:'You',text:m},{role:'Tutor demo',text:reply}]);setMessage('')}
+const picker=<div className="selectors"><label>{t('Native language','Langue maternelle')}<select value={p.native} onChange={e=>update({native:e.target.value})}>{languages.map(l=><option key={l[0]} value={l[0]}>{l[1]}</option>)}</select></label><label>{t('Target language','Langue cible')}<select value={p.target} onChange={e=>target(e.target.value)}>{languages.map(l=><option key={l[0]} value={l[0]}>{l[1]}</option>)}</select></label><label>{t('Level','Niveau')}<select value={p.level} onChange={e=>{update({level:e.target.value});reset()}}>{levels.map(l=><option key={l}>{l}</option>)}</select></label></div>;
+return <div className="shell"><aside><div className="brand"><span className="seal">G</span><div>GLOBAL AI<small>LANGUAGE ACADEMY</small></div></div><nav>{modules.map(m=><button key={m[0]} className={page===m[0]?'active':''} onClick={()=>go(m[0])}><span>{m[1]}</span>{t(m[2],m[3])}</button>)}</nav><div className="sidefoot">LOCAL EDITION · V0.1</div></aside><main><header><div><b>{t('Learning studio','Espace pédagogique')}</b><small>{t('Your world, in more words.','Votre monde, en plus de mots.')}</small></div><div className="headeractions"><select aria-label="Interface language" value={p.ui} onChange={e=>update({ui:e.target.value})}><option value="en">English</option><option value="fr">Français</option></select><button aria-label="Toggle theme" onClick={()=>update({dark:!p.dark})}>{p.dark?'☀':'☾'}</button></div></header><div className="content">
+{page==='home'?<><section className="hero"><div><span className="eyebrow">GLOBAL LEARNING · LOCAL PROTOTYPE</span><h1>{t('A world of languages.','Un monde de langues.')}<br/><em>{t('One learning journey.','Un seul parcours.')}</em></h1><p>{t('Build confidence through practical lessons, vocabulary, listening and speaking.','Développez votre confiance avec des leçons, du vocabulaire et des exercices oraux.')}</p><button className="gold" onClick={()=>go('dashboard')}>{t('Start learning','Commencer')} →</button></div><div className="orb" aria-hidden="true">◎<span>HELLO · BONJOUR</span></div></section><section><h2>{t('Choose your language','Choisissez votre langue')}</h2><div className="languagegrid">{languages.map(l=><button key={l[0]} className={'language '+(p.target===l[0]?'selected':'')} onClick={()=>{target(l[0]);go('dashboard')}}><span className="monogram">{l[2]}</span><b>{l[1]}</b><small>{curriculum[l[0]]?t('A1 sample course','Cours A1 démo'):t('Coming later','À venir')}</small></button>)}</div></section></>:null}
+{page==='dashboard'||page==='settings'?<><h1>{page==='settings'?t('Settings','Paramètres'):t('Your learning dashboard','Votre tableau de bord')}</h1><div className="panel">{picker}<p className="muted">{t('Sample course translations are English–French only. Other native languages are saved as preferences.','Les traductions des cours sont uniquement anglais–français. Les autres langues sont des préférences.')}</p></div>{page==='dashboard'?<><div className="stats"><div className="panel"><small>{t('Target language','Langue cible')}</small><h2>{name}</h2></div><div className="panel"><small>{t('Lessons completed','Leçons terminées')}</small><h2>{count} / {course.length}</h2></div><div className="panel"><small>{t('Selected level','Niveau choisi')}</small><h2>{p.level}</h2></div></div><button className="primary" onClick={()=>go('lessons')}>{t('Continue learning','Continuer')} →</button><div className="modulegrid">{modules.slice(2,10).map(m=><button className="panel tile" key={m[0]} onClick={()=>go(m[0])}><span>{m[1]}</span>{t(m[2],m[3])}</button>)}</div></>:<button onClick={()=>{if(confirm(t('Reset all local progress and preferences?','Réinitialiser toutes les données locales ?'))){setP({...defaults});reset()}}}>{t('Reset local data','Réinitialiser')}</button>}</>:null}
+{page==='progress'?<><h1>{t('My progress','Mes progrès')}</h1><div className="stats">{Object.entries(curriculum).map(([k,ls])=><div className="panel" key={k}><h2>{languages.find(l=>l[0]===k)?.[1]}</h2><p>{ls.filter(l=>p.completed.includes(l.id)).length} / {ls.length} {t('lessons','leçons')}</p><progress max={ls.length} value={ls.filter(l=>p.completed.includes(l.id)).length}/><p>{t('Best assessment','Meilleur résultat')}: {p.scores[k]===undefined?'—':p.scores[k]+'%'}</p></div>)}</div><p className="muted">{t('Progress is saved on this browser only.','Les progrès sont enregistrés uniquement dans ce navigateur.')}</p></>:null}
+{!['home','dashboard','settings','progress'].includes(page)?<><h1>{t(modules.find(m=>m[0]===page)![2],modules.find(m=>m[0]===page)![3])}</h1><div className="panel">{picker}</div>{!available?<div className="panel"><h2>{t('Curriculum coming soon','Programme à venir')}</h2><p>{t('Choose English or French at A1 to try the working sample lessons.','Choisissez anglais ou français au niveau A1 pour tester les leçons.')}</p><button onClick={()=>{target('en');update({level:'A1'})}}>{t('Try English A1','Essayer anglais A1')}</button></div>:<><div className="lessonnav">{course.map((l,i)=><button className={idx===i?'primary':''} key={l.id} onClick={()=>selectLesson(i)}>{i+1}. {t(l.title,l.frTitle)} {p.completed.includes(l.id)?'✓':''}</button>)}</div><section className="panel learning"><span className="eyebrow">{name} · A1 · {t(lesson.title,lesson.frTitle)}</span>
+{page==='lessons'?<><h2>{t(lesson.title,lesson.frTitle)}</h2><p>{t(lesson.grammar,lesson.grammarFr)}</p>{lesson.words.map(w=><div className="wordrow" key={w[0]}><b>{w[0]}</b><span>{w[1]}</span><button onClick={()=>audio(w[0])}>♫</button></div>)}<blockquote>{lesson.phrase}</blockquote><button onClick={()=>audio(lesson.phrase)}>♫ {t('Listen','Écouter')}</button> <button className="primary" onClick={complete}>{p.completed.includes(lesson.id)?t('Completed ✓','Terminé ✓'):t('Mark complete','Terminer')}</button></>:null}
+{page==='vocabulary'?<><h2>{t('Flashcards','Cartes mémoire')}</h2><button className="flash" onClick={()=>setFlip(!flip)}><small>{word+1} / {lesson.words.length}</small><strong>{lesson.words[word][flip?1:0]}</strong><small>{t('Click to flip','Cliquez pour retourner')}</small></button><div className="actions"><button onClick={()=>{setWord((word+lesson.words.length-1)%lesson.words.length);setFlip(false)}}>←</button><button onClick={()=>audio(lesson.words[word][0])}>♫</button><button onClick={()=>{setWord((word+1)%lesson.words.length);setFlip(false)}}>→</button></div></>:null}
+{page==='grammar'?<><h2>{t('Grammar practice','Exercice de grammaire')}</h2><p>{t(lesson.grammar,lesson.grammarFr)}</p><h3>{lesson.question}</h3>{lesson.options.map((o,i)=><button key={o} className={'option '+(choice===i?(i===lesson.answer?'correct':'wrong'):'')} onClick={()=>setChoice(i)}>{o}</button>)}{choice!==null&&<p role="status">{choice===lesson.answer?t('Correct!','Correct !'):t('Try again.','Réessayez.')}</p>}</>:null}
+{page==='listening'?<><h2>{t('Listen and repeat','Écoutez et répétez')}</h2><button className="primary" onClick={()=>audio(lesson.phrase)}>♫ {t('Play sentence','Écouter la phrase')}</button><details><summary>{t('Reveal transcript','Afficher le texte')}</summary><p>{lesson.phrase}</p></details></>:null}
+{page==='speaking'?<><h2>{t('Speaking practice','Expression orale')}</h2><blockquote>{lesson.phrase}</blockquote><button onClick={()=>audio(lesson.phrase)}>♫ {t('Hear example','Écouter')}</button> <button className="primary" disabled={recording} onClick={listen}>{recording?t('Listening…','Écoute…'):t('Start microphone','Activer le micro')}</button><label>{t('Recognized or typed text','Texte reconnu ou saisi')}<textarea value={transcript} onChange={e=>setTranscript(e.target.value)}/></label>{transcript&&<p>{transcript.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').trim()===lesson.phrase.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').trim()?t('Text matches!','Texte identique !'):t('Compare your text with the model sentence.','Comparez votre texte avec le modèle.')}</p>}<small>{t('Text comparison only, not pronunciation scoring. Browser recognition may use online services.','Comparaison de texte uniquement. La reconnaissance peut utiliser un service en ligne.')}</small></>:null}
+{page==='assessment'?<><h2>{t('A1 sample assessment','Évaluation A1 démo')}</h2>{course.map(l=><fieldset key={l.id}><legend>{l.question}</legend>{l.options.map((o,i)=><label className="radio" key={o}><input type="radio" name={l.id} checked={answers[l.id]===i} onChange={()=>{setAnswers(a=>({...a,[l.id]:i}));setResult(null)}}/>{o}</label>)}</fieldset>)}<button className="primary" disabled={Object.keys(answers).length!==course.length} onClick={()=>{const s=Math.round(course.filter(l=>answers[l.id]===l.answer).length/course.length*100);setResult(s);setP(old=>({...old,scores:{...old.scores,[p.target]:Math.max(s,old.scores[p.target]||0)}}))}}>{t('Submit answers','Valider')}</button>{result!==null&&<div role="status"><h2>{result}%</h2>{course.map(l=><p key={l.id}>{l.question} → {l.options[l.answer]}</p>)}</div>}</>:null}
+{page==='tutor'?<><h2>{t('Practice with the tutor','Pratique avec le tuteur')}</h2><p className="muted">{t('Rule-based demo, not a live AI model. Ask about grammar or vocabulary, or say hello.','Démo à règles, sans IA réelle. Demandez du vocabulaire ou de la grammaire.')}</p><div className="chat">{chat.map((m,i)=><div key={i} className="bubble"><b>{m.role}</b><p>{m.text}</p></div>)}</div><form onSubmit={e=>{e.preventDefault();send()}}><input aria-label="Tutor message" value={message} onChange={e=>setMessage(e.target.value)} placeholder={t('Type a message…','Votre message…')}/><button className="primary">{t('Send','Envoyer')}</button></form></>:null}{notice&&<p role="status">{notice}</p>}</section></>}</>:null}
+</div><footer>© 2026 Global AI Language Academy · v0.1 · {t('Local learning prototype','Prototype local')}</footer></main></div>}
