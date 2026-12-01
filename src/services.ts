@@ -1,6 +1,6 @@
-export type Profile={name:string;goal:number;activity:Record<string,number>;native:string;target:string;level:string;ui:string;dark:boolean;completed:string[];scores:Record<string,number>};
+export type Profile={favorites:string[];reviews:Record<string,{due:number;box:number}>;mistakes:string[];xp:number;name:string;goal:number;activity:Record<string,number>;native:string;target:string;level:string;ui:string;dark:boolean;completed:string[];scores:Record<string,number>};
 const key='gala-v01';
-export const defaults:Profile={name:'',goal:2,activity:{},native:'fr',target:'en',level:'A1',ui:'en',dark:false,completed:[],scores:{}};
+export const defaults:Profile={favorites:[],reviews:{},mistakes:[],xp:0,name:'',goal:2,activity:{},native:'fr',target:'en',level:'A1',ui:'en',dark:false,completed:[],scores:{}};
 export function load():Profile{try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{return defaults}}
 export function save(p:Profile){try{localStorage.setItem(key,JSON.stringify(p))}catch{/* storage unavailable */}}
 export function speak(text:string,lang:string){if(!('speechSynthesis' in window))return false;const u=new SpeechSynthesisUtterance(text);u.lang=locale(lang);u.rate=.85;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);return true}
