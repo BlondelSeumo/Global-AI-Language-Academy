@@ -1,0 +1,636 @@
+{
+  "version": 1,
+  "words": [
+    {
+      "en": "Hello",
+      "fr": "Bonjour",
+      "de": "Hallo",
+      "pt": "Olá"
+    },
+    {
+      "en": "Hi",
+      "fr": "Salut",
+      "de": "Hi",
+      "pt": "Oi"
+    },
+    {
+      "en": "Good morning",
+      "fr": "Bonjour",
+      "de": "Guten Morgen",
+      "pt": "Bom dia"
+    },
+    {
+      "en": "Good afternoon",
+      "fr": "Bonjour",
+      "de": "Guten Tag",
+      "pt": "Boa tarde"
+    },
+    {
+      "en": "Good evening",
+      "fr": "Bonsoir",
+      "de": "Guten Abend",
+      "pt": "Boa noite"
+    },
+    {
+      "en": "Good night",
+      "fr": "Bonne nuit",
+      "de": "Gute Nacht",
+      "pt": "Boa noite"
+    },
+    {
+      "en": "Goodbye",
+      "fr": "Au revoir",
+      "de": "Auf Wiedersehen",
+      "pt": "Adeus"
+    },
+    {
+      "en": "See you later",
+      "fr": "À plus tard",
+      "de": "Bis später",
+      "pt": "Até logo"
+    },
+    {
+      "en": "See you tomorrow",
+      "fr": "À demain",
+      "de": "Bis morgen",
+      "pt": "Até amanhã"
+    },
+    {
+      "en": "Have a nice day",
+      "fr": "Bonne journée",
+      "de": "Schönen Tag noch",
+      "pt": "Tenha um bom dia"
+    },
+    {
+      "en": "How are you?",
+      "fr": "Comment allez-vous ?",
+      "de": "Wie geht es Ihnen?",
+      "pt": "Como está?"
+    },
+    {
+      "en": "I'm fine, thank you.",
+      "fr": "Je vais bien, merci.",
+      "de": "Mir geht es gut, danke.",
+      "pt": "Estou bem, obrigado."
+    },
+    {
+      "en": "And you?",
+      "fr": "Et vous ?",
+      "de": "Und Ihnen?",
+      "pt": "E consigo?"
+    },
+    {
+      "en": "What's your name?",
+      "fr": "Comment vous appelez-vous ?",
+      "de": "Wie heißen Sie?",
+      "pt": "Como se chama?"
+    },
+    {
+      "en": "My name is Alex.",
+      "fr": "Je m'appelle Alex.",
+      "de": "Ich heiße Alex.",
+      "pt": "Chamo-me Alex."
+    },
+    {
+      "en": "Nice to meet you.",
+      "fr": "Enchanté(e).",
+      "de": "Freut mich.",
+      "pt": "Muito prazer."
+    },
+    {
+      "en": "Where are you from?",
+      "fr": "D'où venez-vous ?",
+      "de": "Woher kommen Sie?",
+      "pt": "De onde é?"
+    },
+    {
+      "en": "I'm from Cameroon.",
+      "fr": "Je viens du Cameroun.",
+      "de": "Ich komme aus Kamerun.",
+      "pt": "Sou dos Camarões."
+    },
+    {
+      "en": "Where do you live?",
+      "fr": "Où habitez-vous ?",
+      "de": "Wo wohnen Sie?",
+      "pt": "Onde mora?"
+    },
+    {
+      "en": "I live in Dubai.",
+      "fr": "J'habite à Dubaï.",
+      "de": "Ich wohne in Dubai.",
+      "pt": "Moro no Dubai."
+    },
+    {
+      "en": "What do you do?",
+      "fr": "Que faites-vous dans la vie ?",
+      "de": "Was machen Sie beruflich?",
+      "pt": "O que faz profissionalmente?"
+    },
+    {
+      "en": "I'm a student.",
+      "fr": "Je suis étudiant(e).",
+      "de": "Ich studiere.",
+      "pt": "Sou estudante."
+    },
+    {
+      "en": "I'm a teacher.",
+      "fr": "Je suis enseignant(e).",
+      "de": "Ich bin Lehrer(in).",
+      "pt": "Sou professor(a)."
+    },
+    {
+      "en": "How old are you?",
+      "fr": "Quel âge avez-vous ?",
+      "de": "Wie alt sind Sie?",
+      "pt": "Quantos anos tem?"
+    },
+    {
+      "en": "I'm twenty years old.",
+      "fr": "J'ai vingt ans.",
+      "de": "Ich bin zwanzig Jahre alt.",
+      "pt": "Tenho vinte anos."
+    },
+    {
+      "en": "This is my friend.",
+      "fr": "Voici mon ami(e).",
+      "de": "Das ist mein Freund / meine Freundin.",
+      "pt": "Este é o meu amigo / Esta é a minha amiga."
+    },
+    {
+      "en": "This is my colleague.",
+      "fr": "Voici mon collègue.",
+      "de": "Das ist mein Kollege / meine Kollegin.",
+      "pt": "Este é o meu colega / Esta é a minha colega."
+    },
+    {
+      "en": "I speak French.",
+      "fr": "Je parle français.",
+      "de": "Ich spreche Französisch.",
+      "pt": "Falo francês."
+    },
+    {
+      "en": "I'm learning English.",
+      "fr": "J'apprends l'anglais.",
+      "de": "Ich lerne Englisch.",
+      "pt": "Estou a aprender inglês."
+    },
+    {
+      "en": "Please speak slowly.",
+      "fr": "Parlez lentement, s'il vous plaît.",
+      "de": "Bitte sprechen Sie langsam.",
+      "pt": "Fale devagar, por favor."
+    },
+    {
+      "en": "Thank you.",
+      "fr": "Merci.",
+      "de": "Danke.",
+      "pt": "Obrigado(a)."
+    },
+    {
+      "en": "You're welcome.",
+      "fr": "Je vous en prie.",
+      "de": "Gern geschehen.",
+      "pt": "De nada."
+    },
+    {
+      "en": "Excuse me.",
+      "fr": "Excusez-moi.",
+      "de": "Entschuldigung.",
+      "pt": "Com licença."
+    },
+    {
+      "en": "I don't understand.",
+      "fr": "Je ne comprends pas.",
+      "de": "Ich verstehe nicht.",
+      "pt": "Não compreendo."
+    },
+    {
+      "en": "Can you repeat that?",
+      "fr": "Pouvez-vous répéter ?",
+      "de": "Können Sie das wiederholen?",
+      "pt": "Pode repetir?"
+    }
+  ],
+  "grammar": {
+    "en": [
+      [
+        "To be",
+        "I am; you/we/they are; he/she/it is. Negative: add not. Questions: move the verb before the subject.",
+        "I am Alex. She is a teacher. Are you a student?"
+      ],
+      [
+        "Possessives",
+        "Use my, your, his, her before a noun.",
+        "My name is Alex. What is your name?"
+      ],
+      [
+        "Questions",
+        "Use where for place, what for information and how old for age.",
+        "Where are you from? How old are you?"
+      ],
+      [
+        "Present simple",
+        "Use the base verb with I/you; add -s with he/she in affirmative statements.",
+        "I live in Dubai. She lives in Paris."
+      ]
+    ],
+    "fr": [
+      [
+        "Être",
+        "Je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+        "Je suis Alex. Vous êtes étudiant ?"
+      ],
+      [
+        "Se présenter",
+        "Je m’appelle, tu t’appelles, vous vous appelez.",
+        "Comment vous appelez-vous ?"
+      ],
+      [
+        "Avoir",
+        "Use avoir for age: j’ai, tu as, vous avez.",
+        "J’ai vingt ans."
+      ],
+      [
+        "Register",
+        "Use vous in formal encounters; tu with familiar people.",
+        "Comment allez-vous ? Comment vas-tu ?"
+      ]
+    ],
+    "de": [
+      [
+        "Sein",
+        "Ich bin, du bist, er/sie ist, wir sind, ihr seid, Sie/sie sind.",
+        "Ich bin Alex. Sind Sie Student?"
+      ],
+      [
+        "Word order",
+        "In a statement the finite verb is usually second; in yes/no questions it comes first.",
+        "Ich wohne hier. Wohnen Sie hier?"
+      ],
+      [
+        "Formal address",
+        "Use Sie with strangers in formal situations; du with familiar people.",
+        "Wie heißen Sie? Wie heißt du?"
+      ],
+      [
+        "Origin",
+        "Use aus for origin and in for location.",
+        "Ich komme aus Kamerun. Ich wohne in Dubai."
+      ]
+    ],
+    "pt": [
+      [
+        "Ser",
+        "Eu sou, tu és, ele/ela é, nós somos, eles/elas são. Use ser for identity and origin.",
+        "Sou estudante. Sou dos Camarões."
+      ],
+      [
+        "Estar",
+        "Use estar for temporary states: estou, estás, está, estamos, estão.",
+        "Estou bem. Como está?"
+      ],
+      [
+        "Age",
+        "Use ter for age: tenho, tens, tem, temos, têm.",
+        "Tenho vinte anos."
+      ],
+      [
+        "European Portuguese",
+        "Subject pronouns can often be omitted. Formal questions commonly use third-person verbs.",
+        "Como se chama? Onde mora?"
+      ]
+    ]
+  },
+  "questions": {
+    "en": [
+      [
+        "I ___ a student.",
+        "am",
+        "is",
+        "are"
+      ],
+      [
+        "She ___ a teacher.",
+        "is",
+        "am",
+        "are"
+      ],
+      [
+        "___ you from France?",
+        "Are",
+        "Is",
+        "Am"
+      ],
+      [
+        "They ___ friends.",
+        "are",
+        "is",
+        "am"
+      ],
+      [
+        "He ___ not a student.",
+        "is",
+        "am",
+        "are"
+      ],
+      [
+        "What is ___ name? (you)",
+        "your",
+        "my",
+        "his"
+      ],
+      [
+        "___ name is Alex. (I)",
+        "My",
+        "Your",
+        "Her"
+      ],
+      [
+        "___ are you from?",
+        "Where",
+        "Who",
+        "When"
+      ],
+      [
+        "How ___ are you?",
+        "old",
+        "name",
+        "from"
+      ],
+      [
+        "She ___ in Paris.",
+        "lives",
+        "live",
+        "living"
+      ],
+      [
+        "I ___ French.",
+        "speak",
+        "speaks",
+        "speaking"
+      ],
+      [
+        "___ she a teacher?",
+        "Is",
+        "Are",
+        "Am"
+      ],
+      [
+        "We ___ colleagues.",
+        "are",
+        "am",
+        "is"
+      ],
+      [
+        "I ___ not tired.",
+        "am",
+        "is",
+        "are"
+      ],
+      [
+        "He ___ English.",
+        "speaks",
+        "speak",
+        "speaking"
+      ]
+    ],
+    "fr": [
+      [
+        "Je ___ étudiant.",
+        "suis",
+        "es",
+        "est"
+      ],
+      [
+        "Vous ___ professeur.",
+        "êtes",
+        "sommes",
+        "suis"
+      ],
+      [
+        "Elle ___ vingt ans.",
+        "a",
+        "est",
+        "ai"
+      ],
+      [
+        "Je ___ Alex.",
+        "m’appelle",
+        "t’appelles",
+        "s’appelle"
+      ],
+      [
+        "Tu ___ français.",
+        "parles",
+        "parle",
+        "parlez"
+      ],
+      [
+        "Nous ___ amis.",
+        "sommes",
+        "êtes",
+        "sont"
+      ],
+      [
+        "Ils ___ étudiants.",
+        "sont",
+        "est",
+        "êtes"
+      ],
+      [
+        "J’___ vingt ans.",
+        "ai",
+        "as",
+        "a"
+      ],
+      [
+        "Vous ___ à Paris.",
+        "habitez",
+        "habite",
+        "habitons"
+      ],
+      [
+        "Il ___ du Canada.",
+        "vient",
+        "viens",
+        "venez"
+      ]
+    ],
+    "de": [
+      [
+        "Ich ___ Alex.",
+        "bin",
+        "ist",
+        "sind"
+      ],
+      [
+        "Sie ___ Lehrerin.",
+        "ist",
+        "bin",
+        "bist"
+      ],
+      [
+        "Wo ___ Sie?",
+        "wohnen",
+        "wohnt",
+        "wohnst"
+      ],
+      [
+        "Ich komme ___ Kamerun.",
+        "aus",
+        "auf",
+        "zu"
+      ],
+      [
+        "Du ___ Student.",
+        "bist",
+        "bin",
+        "ist"
+      ],
+      [
+        "Wir ___ Freunde.",
+        "sind",
+        "seid",
+        "ist"
+      ],
+      [
+        "Wie ___ du?",
+        "heißt",
+        "heißen",
+        "heiße"
+      ],
+      [
+        "Ich ___ Deutsch.",
+        "spreche",
+        "spricht",
+        "sprechen"
+      ],
+      [
+        "___ Sie Lehrer?",
+        "Sind",
+        "Bin",
+        "Bist"
+      ],
+      [
+        "Er ___ in Berlin.",
+        "wohnt",
+        "wohne",
+        "wohnst"
+      ]
+    ],
+    "pt": [
+      [
+        "Eu ___ estudante.",
+        "sou",
+        "é",
+        "és"
+      ],
+      [
+        "Como ___? (formal)",
+        "está",
+        "estou",
+        "estás"
+      ],
+      [
+        "___ vinte anos. (eu)",
+        "Tenho",
+        "Sou",
+        "Estou"
+      ],
+      [
+        "Nós ___ amigos.",
+        "somos",
+        "são",
+        "é"
+      ],
+      [
+        "Ela ___ professora.",
+        "é",
+        "sou",
+        "és"
+      ],
+      [
+        "Eu ___ bem.",
+        "estou",
+        "sou",
+        "está"
+      ],
+      [
+        "Onde ___? (formal)",
+        "mora",
+        "moro",
+        "moras"
+      ],
+      [
+        "Eu ___ francês.",
+        "falo",
+        "fala",
+        "falas"
+      ],
+      [
+        "Eles ___ estudantes.",
+        "são",
+        "somos",
+        "é"
+      ],
+      [
+        "___ dos Camarões. (eu)",
+        "Sou",
+        "É",
+        "És"
+      ]
+    ]
+  },
+  "reading": {
+    "en": [
+      "Hello! My name is Alex. I am twenty years old. I am from Cameroon. I live in Dubai and I speak French. I am a student.",
+      "Good morning. This is my friend Sara. She is a teacher. She lives in Dubai. She speaks English."
+    ],
+    "fr": [
+      "Bonjour ! Je m’appelle Alex. J’ai vingt ans. Je viens du Cameroun. J’habite à Dubaï et je parle français. Je suis étudiant.",
+      "Bonjour. Voici mon amie Sara. Elle est enseignante. Elle habite à Dubaï. Elle parle anglais."
+    ],
+    "de": [
+      "Hallo! Ich heiße Alex. Ich bin zwanzig Jahre alt. Ich komme aus Kamerun. Ich wohne in Dubai und spreche Französisch. Ich studiere.",
+      "Guten Morgen. Das ist meine Freundin Sara. Sie ist Lehrerin. Sie wohnt in Dubai. Sie spricht Englisch."
+    ],
+    "pt": [
+      "Olá! Chamo-me Alex. Tenho vinte anos. Sou dos Camarões. Moro no Dubai e falo francês. Sou estudante.",
+      "Bom dia. Esta é a minha amiga Sara. É professora. Mora no Dubai. Fala inglês."
+    ]
+  },
+  "dialogues": [
+    [
+      2,
+      13,
+      14,
+      15
+    ],
+    [
+      10,
+      11,
+      12,
+      11
+    ],
+    [
+      16,
+      17,
+      18,
+      19
+    ],
+    [
+      20,
+      21,
+      7,
+      6
+    ]
+  ],
+  "objectives": [
+    "Greet people in formal and informal situations",
+    "Introduce yourself and others",
+    "Ask and answer questions about origin, residence and occupation",
+    "Use basic identity verbs and question patterns",
+    "Understand and produce short introductions"
+  ]
+}
