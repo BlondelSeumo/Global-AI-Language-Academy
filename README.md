@@ -1,14 +1,34 @@
-# Global AI Language Academy v0.4.0
-Incremental curriculum pilot, not a complete A1 course. Four expanded introductions units (English, French, German, European Portuguese); 35 expressions each, four grammar guides, 10–15 grammar questions, four short dialogue drills, two reading passages, 35 model-based listening/writing/speaking prompts and a randomized 25-question mastery quiz. Native translations for these units cover those four languages; explicit fallback otherwise. Remaining units retain v0.3 starter depth. New expanded screens use English labels. Existing local storage key and IDs preserved; new German/Portuguese introduction IDs added. Prior completion does not imply mastery. Mastery tracks grammar and assessment best scores separately; other skills are practice only. Speaking expanded unit is self-practice with typed model comparison; browser microphone remains in starter modules. Tutor remains rule-based. No paid APIs or hosting. JSON content is a pilot and needs language educator review.
+# Global AI Language Academy 0.6
+Local development only. No authentication yet; do not expose Vite, API or PostgreSQL to the network. One profile per browser/origin; browser ID is not an account. Preserve v0.5 and export progress before upgrade. Use the same Edge browser and localhost:5173. To transfer from another browser use Settings > Import progress.
 
-## Windows upgrade
-1. Stop Vite with Ctrl+C. Export progress in Settings and back up/commit v0.3 source (including untracked files).
-2. Extract this ZIP into a temporary folder, copy its contents into C:\Development\Global-AI-Language-Academy replacing matching files; retain .git.
-3. Run `npm.cmd install`, `npm.cmd run build`, `npm.cmd run dev`. Use the same browser and http://localhost:5173 to retain local data.
-4. Test English, French, German and Portuguese A1 first unit; select Assessment with first unit selected for expanded quiz, other units for legacy course quiz. Verify old completion, 80% mastery, retry, refresh, word library, audio and dark mode. Export progress again.
+## Windows installation
+Install Node.js 22.12+ (or a supported newer LTS) and PostgreSQL 16 or newer with pgAdmin. Keep PostgreSQL on port 5432. In pgAdmin connect as postgres, open Query Tool on postgres database and execute each statement separately (choose your own password):
 
-## Verification limits
-Content structure checked locally; full React/Vite build and browser acceptance require installed npm dependencies on your PC. Browser speech depends on available voices and may use network services. No formal CEFR certification.
+```sql
+CREATE ROLE gala_app LOGIN PASSWORD 'YOUR_PASSWORD';
+CREATE DATABASE gala OWNER gala_app;
+```
 
-## Version 0.5
-Preserves local storage key and previous lesson IDs. Daily goal options through 150. Adds expanded daily routines and café units and two A2 pilot units for English, French, German, European Portuguese and Modern Standard Arabic. Other languages retain A1 starter content. Expanded units use model comparison and randomized translation assessments; content is not educator-validated. Arabic audio selects a matching installed browser voice and reports missing voices or playback errors. No bundled Arabic audio, backend or live AI. Install an Arabic speech voice in Windows or try Edge if Chrome does not expose one. Export progress before upgrading. Run npm install, npm run dev; npm run build to validate locally. Full browser and production build not verified in packaging environment.
+In PowerShell in the extracted project root:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+npm install
+npm run db:seed
+npm test
+npm run build
+```
+
+Replace CHANGE_ME in DATABASE_URL with the chosen password (URL-encode reserved characters). Do not commit .env. Seed creates schema and imports the existing lessons, translations, expanded metadata and introduction asset in a transaction. Rerunning seed updates seeded content, so back up custom edits first; student profiles are not touched.
+
+Start API in one PowerShell window: `npm run api`. In a second window: `npm run dev`. Open http://localhost:5173 in Edge. Keep both windows open. Stop the old Vite instance first. Health: `Invoke-RestMethod http://localhost:4000/api/health`. Catalog: `(Invoke-RestMethod http://localhost:4000/api/catalog).lessons.Count`. API port is 4000; if changed also change Vite proxy. Production preview is not configured for API access.
+
+## Data and behavior
+PostgreSQL tables: languages, levels, lessons (JSONB content, translations and expanded metadata), curriculum_assets, student_profiles (JSONB progress snapshot). All six level codes are stored; only existing A1/A2 lessons are populated. UI currently supports A1/A2 catalog loading. No normalized per-exercise tables or admin editor yet. The bundled curriculum is retained for offline fallback. At startup the app loads the database catalog, then retrieves the browser's profile by UUID. If a saved database profile differs, choose which copy to keep. First launch imports browser progress automatically. Settings import can migrate an exported backup. Profile updates are queued and saved locally immediately; database save status appears in the UI. If the API is down, restart after restoring it and choose the browser copy to upload offline changes. No automatic multi-device merging. Avoid simultaneous tabs editing the same profile. Reset local data also syncs the reset to the database when connected. Export progress before reset. Browser speech remains unchanged; Edge Arabic voice is recommended.
+
+## API
+GET /api/health; GET /api/catalog; GET /api/lessons?language=ar&level=A1; GET and PUT /api/profiles/:uuid. API binds loopback. Profile validation is basic; no authentication or authorization. Database edits appear after browser reload. Seed overwrites seeded curriculum on rerun.
+
+## Acceptance
+Check health, catalog count, all language counts, Arabic speech, previous progress, new completion saved in PostgreSQL, reload, offline fallback and recovery, backup import/export, goal 150, assessment and mastery. In pgAdmin on gala: SELECT id, updated_at, profile->>'name' FROM student_profiles; SELECT language,level,count(*) FROM lessons GROUP BY language,level ORDER BY language,level;

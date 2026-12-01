@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {catalog,languages,levels} from './catalog';
+test('catalog preserves unique IDs and translations',()=>{const rows=catalog();assert.equal(languages.length,12);assert.equal(levels.length,6);assert.equal(new Set(rows.map(x=>x.id)).size,rows.length);for(const r of rows){assert.equal(Object.keys(r.translations).length,12);for(const words of Object.values(r.translations))assert.ok(words.every(w=>w.length===2&&w.every(x=>typeof x==='string'&&x.length>0)));}console.log('Lesson count:',rows.length)});
