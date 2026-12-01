@@ -1,18 +1,11 @@
-# Global AI Language Academy v0.1
-Local React + TypeScript + Vite prototype. No API keys or hosting required.
+# Global AI Language Academy v0.2.0
+Local React / TypeScript / Vite application. No paid APIs. Upgrade from v0.1 by committing your existing files, stopping Vite, extracting this ZIP into the repository root (preserve .git), then running `npm.cmd install`, `npm.cmd run build`, `npm.cmd run dev`. Open http://localhost:5173. Existing browser data uses the same gala-v01 key and original lesson IDs are preserved. Use the same browser and origin.
 
-## Windows installation
-1. Stop Vite with Ctrl+C. Commit your existing starter project in GitHub Desktop (exclude node_modules). Keep a backup of your README and configuration.
-2. Extract the ZIP contents directly into C:\Development\Global-AI-Language-Academy, allowing replacement of the included starter files. Do not delete .git. This package contains no .git directory. Existing starter files not replaced may remain harmlessly; tsconfig.json includes src only, so remove unused starter source files if they cause type errors.
-3. In PowerShell in that folder run `npm.cmd install` then `npm.cmd run dev`. Open the URL printed by Vite (normally http://localhost:5173/).
-4. In another terminal run `npm.cmd run build` to check TypeScript and production build. `npm.cmd run preview` serves the build locally.
-5. Review changes in GitHub Desktop and commit when satisfied. Do not commit node_modules or dist.
+## Scope
+126 A1 starter units (120 new thematic phrasebook units plus six original lessons), 504 vocabulary entries across 12 languages. New phrasebook translations support all 12 native-language selections; original lessons and quiz prompts use English/French. Higher CEFR levels are placeholders. Phrasebook exercises are meaning recognition, not full grammar instruction. Student name, daily lesson completion goals, streaks, achievements, seven-day activity chart and printable informal completion certificate (all target lessons completed and best assessment >=80%). Tutor remains rule-based. Browser speech may require internet and installed voices. No accredited certificate, placement test or real AI. Content is draft and needs native-speaker review.
 
-## Features and limitations
-English/French interface and three A1 sample lessons per target language. Twelve language preferences and six CEFR levels; other courses are explicitly unavailable. Translation pairs are English/French only, regardless of native preference. Flashcards, grammar, listening, speaking, three-question assessment, local completion and best scores, light/dark mode, rule-based tutor. No live AI, accounts, cloud sync or certified assessment. Speech synthesis depends on installed browser voices; recognition may require microphone permission and an online browser service. No audio is stored by this application. LocalStorage is specific to browser and origin; clearing it removes progress. No personal student data should be entered in this prototype.
+## Acceptance checks
+Run build; open all 12 languages at A1; check original progress persists; finish a new lesson and verify goal/streak; change native language and flip a new flashcard; complete assessment; verify scores after reload; test speech and typed fallback; switch theme/interface; check mobile layout; confirm higher levels show unavailable; test certificate after completing course and scoring >=80%. Commit only after validation. Do not commit node_modules, dist or secrets.
 
-## Structure
-src/curriculum.ts: typed curriculum and language catalog; src/services.ts: storage and browser speech adapters; src/App.tsx: UI and learning state; src/styles.css: responsive theme; src/main.tsx: entry point. Vite relative base supports static deployment later. No deployment configured.
-
-## Manual acceptance checks
-Select French interface, toggle theme, select English A1, complete lesson, flip flashcards, answer grammar, play listening, try microphone or typed fallback, submit assessment, reload and verify progress, select German and verify coming-soon message, test narrow browser width. Check production build before committing.
+## Validation
+Curriculum and service modules compiled with standalone TypeScript and data assertions passed. Full React build and browser testing require npm dependencies and must be performed locally.

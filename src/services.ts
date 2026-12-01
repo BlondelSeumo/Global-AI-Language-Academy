@@ -1,8 +1,12 @@
-export type Profile={native:string;target:string;level:string;ui:string;dark:boolean;completed:string[];scores:Record<string,number>};
+export type Profile={name:string;goal:number;activity:Record<string,number>;native:string;target:string;level:string;ui:string;dark:boolean;completed:string[];scores:Record<string,number>};
 const key='gala-v01';
-export const defaults:Profile={native:'fr',target:'en',level:'A1',ui:'en',dark:false,completed:[],scores:{}};
+export const defaults:Profile={name:'',goal:2,activity:{},native:'fr',target:'en',level:'A1',ui:'en',dark:false,completed:[],scores:{}};
 export function load():Profile{try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{return defaults}}
 export function save(p:Profile){try{localStorage.setItem(key,JSON.stringify(p))}catch{/* storage unavailable */}}
-export function speak(text:string,lang:string){if(!('speechSynthesis' in window))return false;const u=new SpeechSynthesisUtterance(text);u.lang=lang==='fr'?'fr-FR':'en-GB';u.rate=.85;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);return true}
+export function speak(text:string,lang:string){if(!('speechSynthesis' in window))return false;const u=new SpeechSynthesisUtterance(text);u.lang=locale(lang);u.rate=.85;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);return true}
 export type Recognition={lang:string;onresult:((e:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;onerror:((e:{error:string})=>void)|null;onend:(()=>void)|null;start:()=>void;stop:()=>void};
 export function recognition():Recognition|null{const w=window as unknown as {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};const C=w.SpeechRecognition||w.webkitSpeechRecognition;return C?new C():null}
+
+export function locale(lang:string){return ({en:"en-GB",fr:"fr-FR",de:"de-DE",es:"es-ES",pt:"pt-PT",ar:"ar-SA",zh:"zh-CN",ru:"ru-RU",it:"it-IT",ja:"ja-JP",ko:"ko-KR",tr:"tr-TR"} as Record<string,string>)[lang]||lang}
+export function dayKey(d=new Date()){return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
+export function streak(a:Record<string,number>){const d=new Date();if(!a[dayKey(d)])d.setDate(d.getDate()-1);let n=0;while(a[dayKey(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
