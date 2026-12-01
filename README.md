@@ -9,3 +9,6 @@ Incremental curriculum pilot, not a complete A1 course. Four expanded introducti
 
 ## Verification limits
 Content structure checked locally; full React/Vite build and browser acceptance require installed npm dependencies on your PC. Browser speech depends on available voices and may use network services. No formal CEFR certification.
+
+## Version 0.5
+Preserves local storage key and previous lesson IDs. Daily goal options through 150. Adds expanded daily routines and café units and two A2 pilot units for English, French, German, European Portuguese and Modern Standard Arabic. Other languages retain A1 starter content. Expanded units use model comparison and randomized translation assessments; content is not educator-validated. Arabic audio selects a matching installed browser voice and reports missing voices or playback errors. No bundled Arabic audio, backend or live AI. Install an Arabic speech voice in Windows or try Edge if Chrome does not expose one. Export progress before upgrading. Run npm install, npm run dev; npm run build to validate locally. Full browser and production build not verified in packaging environment.
