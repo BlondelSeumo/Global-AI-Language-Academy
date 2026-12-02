@@ -1,13 +1,13 @@
 import type {Express,Request,Response,NextFunction} from 'express';import {pool} from './db';import {randomUUID,randomBytes} from 'node:crypto';import {digest,hashPassword,verifyPassword,validPassword} from './password';
 const cookie='gala_session';const token=(r:Request)=>r.headers.cookie?.split(';').map(x=>x.trim()).find(x=>x.startsWith(cookie+'='))?.slice(cookie.length+1)||'';
-const safe=(u:any)=>({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active});
+const safe=(u:any)=>({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active,avatar:u.avatar||null});
 const audit=(id:string|null,action:string,detail='')=>pool.query('INSERT INTO audit_logs(actor_id,action,detail) VALUES($1,$2,$3)',[id,action,detail]);
 const emailOK=(e:unknown):e is string=>typeof e==='string'&&e.length<=254&&/^\S+@\S+\.\S+$/.test(e);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const attempts=new Map<string,{n:number,until:number}>();
 function throttle(req:Request,res:Response,next:NextFunction){const k=req.ip||'local',now=Date.now();for(const [key,v] of attempts)if(v.until<now)attempts.delete(key);const v=attempts.get(k)||{n:0,until:now+60000};if(++v.n>15){res.status(429).json({error:'Try again in one minute'});return}attempts.set(k,v);next()}
-async function auth(req:Request,res:Response,next:NextFunction){const r=await pool.query('SELECT u.* FROM users u JOIN user_sessions s ON s.user_id=u.id WHERE s.token_hash=$1 AND s.expires_at>now() AND u.active',[digest(token(req))]);if(!r.rowCount){res.sendStatus(401);return}res.locals.user=r.rows[0];next()}
-function admin(_req:Request,res:Response,next:NextFunction){if(res.locals.user.role!=='admin'){res.sendStatus(403);return}next()}
+export async function auth(req:Request,res:Response,next:NextFunction){const r=await pool.query('SELECT u.* FROM users u JOIN user_sessions s ON s.user_id=u.id WHERE s.token_hash=$1 AND s.expires_at>now() AND u.active',[digest(token(req))]);if(!r.rowCount){res.sendStatus(401);return}res.locals.user=r.rows[0];next()}
+export function admin(_req:Request,res:Response,next:NextFunction){if(res.locals.user.role!=='admin'){res.sendStatus(403);return}next()}
 async function session(res:Response,u:any){const t=randomBytes(32).toString('hex');await pool.query("INSERT INTO user_sessions VALUES($1,$2,now()+interval '7 days')",[digest(t),u.id]);res.cookie(cookie,t,{httpOnly:true,sameSite:'strict',secure:process.env.COOKIE_SECURE==='true',path:'/',maxAge:604800000});res.json(safe(u))}
 export function accounts(app:Express){
 app.use('/api',(req,res,next)=>{if(!['GET','HEAD','OPTIONS'].includes(req.method)&&req.headers['sec-fetch-site']==='cross-site'){res.sendStatus(403);return}res.setHeader('Cache-Control','no-store');next()});

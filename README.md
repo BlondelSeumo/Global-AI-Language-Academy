@@ -1,3 +1,5 @@
+# v0.8: See UPGRADE-v0.8.md for existing installations. Run db:migrate before db:seed for new installations.
+
 > v0.7: Follow UPGRADE-v0.7.md before using the older v0.6 instructions below. Authentication is now mandatory; browser-only mode is removed.
 
 # Global AI Language Academy 0.6

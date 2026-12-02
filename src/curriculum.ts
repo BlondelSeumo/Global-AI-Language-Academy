@@ -1,6 +1,6 @@
 import {codes,units05} from './content/units05';
 import intro from './content/introductions.json';
-export const languages = [['en','English','EN'],['fr','Français','FR'],['de','Deutsch','DE'],['es','Español','ES'],['pt','Português','PT'],['ar','العربية','AR'],['zh','中文','ZH'],['ru','Русский','RU'],['it','Italiano','IT'],['ja','日本語','JA'],['ko','한국어','KO'],['tr','Türkçe','TR']] as const;
+export const languages: [string,string,string][] = [['en','English','EN'],['fr','Français','FR'],['de','Deutsch','DE'],['es','Español','ES'],['pt','Português','PT'],['ar','العربية','AR'],['zh','中文','ZH'],['ru','Русский','RU'],['it','Italiano','IT'],['ja','日本語','JA'],['ko','한국어','KO'],['tr','Türkçe','TR']];
 export const levels=['A1','A2','B1','B2','C1','C2'];
 export type Lesson={id:string;title:string;frTitle:string;words:[string,string][];grammar:string;grammarFr:string;question:string;options:string[];answer:number;phrase:string};
 const english:Lesson[]=[
@@ -27,7 +27,8 @@ const extra:Record<string,string[][]>={"en": [["I live here", "Where do you live
 const extraTopics=["Home and work", "Requests", "Weather", "Hotel", "Hobbies", "Wellbeing", "Instructions", "Questions", "Plans", "Relationships", "Personal objects", "Schedules", "Payments", "Origins", "Courtesy"];
 for(const [lang,units] of Object.entries(extra)){for(const [i,unit] of units.entries()){const base=extra[lang==='en'?'fr':'en'][i];curriculum[lang].push({id:`${lang}-extra-${i+1}`,title:extraTopics[i],frTitle:extraTopics[i],words:unit.map((w,j)=>[w,base[j]]),grammar:"Practice complete expressions and their meanings.",grammarFr:"Pratiquez les expressions complètes et leur sens.",question:base[0]+" → ?",options:unit,answer:0,phrase:unit[0]});}}
 export const a2:Record<string,Lesson[]>={};
-export function courseFor(lang:string,level:string){return level==='A1'?(curriculum[lang]||[]):level==='A2'?(a2[lang]||[]):[];}
+const higher:Record<string,Lesson[]>={};
+export function courseFor(lang:string,level:string){return level==='A1'?(curriculum[lang]||[]):level==='A2'?(a2[lang]||[]):higher[lang+":"+level]||[];}
 for(const lang of ['de','pt']){const l=curriculum[lang][0];const k=lang as keyof typeof intro.grammar;const [question,correct,...others]=intro.questions[k][0];curriculum[lang].unshift({...l,id:lang+'-intro-v04',title:'Greetings & introductions',frTitle:'Salutations et présentations',question,options:[correct,...others],answer:0,phrase:intro.words[14][k],grammar:intro.grammar[k][0][1],grammarFr:intro.grammar[k][0][1]});}
 
 export const expanded05:Record<string,{unit:typeof units05[number];lang:string}>={};
@@ -38,4 +39,4 @@ for(const [i,lang] of codes.entries()) for(const u of units05){
  expanded05[id]={unit:u,lang};const list=u.level==='A1'?curriculum[lang]:(a2[lang]??=[]);const pos=list.findIndex(x=>x.id===id);if(pos>=0)list[pos]=l;else list.push(l);
 }
 
-export function applyDatabaseCatalog(rows:{id:string;language:string;level:string;content:Lesson;translations:Record<string,[string,string][]>;expanded:typeof expanded05[string]|null}[]){for(const [code] of languages){curriculum[code]=[];a2[code]=[]}for(const key of Object.keys(expanded05))delete expanded05[key];for(const row of rows){const list=row.level==='A1'?curriculum:row.level==='A2'?a2:null;if(list)(list[row.language]??=[]).push(row.content);dbTranslations[row.id]=row.translations;if(row.expanded)expanded05[row.id]=row.expanded}}
+export function applyDatabaseCatalog(rows:{id:string;language:string;level:string;content:Lesson;translations:Record<string,[string,string][]>;expanded:typeof expanded05[string]|null}[],langs?:{code:string;name:string;abbreviation:string}[]){if(langs)languages.splice(0,languages.length,...langs.map(l=>[l.code,l.name,l.abbreviation] as [string,string,string]));for(const k of Object.keys(higher))delete higher[k];for(const key of Object.keys(curriculum))delete curriculum[key];for(const key of Object.keys(a2))delete a2[key];for(const key of Object.keys(dbTranslations))delete dbTranslations[key];for(const [code] of languages){curriculum[code]=[];a2[code]=[]}for(const key of Object.keys(expanded05))delete expanded05[key];for(const row of rows){const list=row.level==='A1'?curriculum:row.level==='A2'?a2:null;if(list)(list[row.language]??=[]).push(row.content);else (higher[row.language+":"+row.level]??=[]).push(row.content);dbTranslations[row.id]=row.translations;if(row.expanded)expanded05[row.id]=row.expanded}}
