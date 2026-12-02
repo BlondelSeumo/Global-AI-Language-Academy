@@ -7,3 +7,5 @@
 .exam-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.exam-admin-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));align-items:end;gap:10px;padding:12px 0;border-bottom:1px solid #cbd5e1}.exam-admin-row input[type=checkbox]{width:auto}.exam-admin-row label{min-width:0}
 .chat{display:flex;flex-direction:column;gap:12px;max-height:480px;overflow:auto;padding:12px}.chat .bubble{max-width:90%;padding:14px;border-radius:14px;overflow-wrap:anywhere}.chat .user{align-self:flex-end;background:#173b5b;color:white}.chat .assistant{align-self:flex-start;background:var(--surface);border:1px solid var(--line)}.formatted{white-space:pre-wrap;line-height:1.65}.formatted>div:empty{min-height:.65em}
 .voice-controls{margin:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.voice-controls p{flex-basis:100%}.voice-result{padding:12px;border:1px solid #aab8c8;border-radius:10px;margin:12px 0}.voice-result progress{width:100%}
+
+.word-timing{display:flex;flex-wrap:wrap;gap:.5rem}.word-timing span{padding:.4rem .6rem;border:1px solid #aab8c8;border-radius:.4rem}.word-timing small{opacity:.7}
