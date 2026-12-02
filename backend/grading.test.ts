@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {grade,randomize,validAnswers} from './grading';
+const q={id:'q',topic:'Grammar',prompt:'Test',options:['a','b','c'],answer:1,explanation:'b'};
+test('randomized answer stays correct',()=>{for(let i=0;i<100;i++){const r=randomize(q);assert.equal(r.options[r.answer],'b')}});test('server grades unanswered as incorrect',()=>{assert.equal(grade([q],{},80).score,0);assert.equal(grade([q],{q:1},80).passed,true)});test('reject invalid answer payloads',()=>{assert.equal(validAnswers([q],{q:3}),false);assert.equal(validAnswers([q],{other:0}),false);assert.equal(validAnswers([q],{q:0}),true)});
