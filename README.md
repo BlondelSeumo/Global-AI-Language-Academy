@@ -39,3 +39,6 @@ Check health, catalog count, all language counts, Arabic speech, previous progre
 
 ## v0.10
 See [UPGRADE-v0.10.md](UPGRADE-v0.10.md) for real AI tutor configuration and validation.
+
+## v0.11
+See [UPGRADE-v0.11.md](UPGRADE-v0.11.md).

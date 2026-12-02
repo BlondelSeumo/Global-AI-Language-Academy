@@ -40,3 +40,13 @@ for(const [i,lang] of codes.entries()) for(const u of units05){
 }
 
 export function applyDatabaseCatalog(rows:{id:string;language:string;level:string;content:Lesson;translations:Record<string,[string,string][]>;expanded:typeof expanded05[string]|null}[],langs?:{code:string;name:string;abbreviation:string}[]){if(langs)languages.splice(0,languages.length,...langs.map(l=>[l.code,l.name,l.abbreviation] as [string,string,string]));for(const k of Object.keys(higher))delete higher[k];for(const key of Object.keys(curriculum))delete curriculum[key];for(const key of Object.keys(a2))delete a2[key];for(const key of Object.keys(dbTranslations))delete dbTranslations[key];for(const [code] of languages){curriculum[code]=[];a2[code]=[]}for(const key of Object.keys(expanded05))delete expanded05[key];for(const row of rows){const list=row.level==='A1'?curriculum:row.level==='A2'?a2:null;if(list)(list[row.language]??=[]).push(row.content);else (higher[row.language+":"+row.level]??=[]).push(row.content);dbTranslations[row.id]=row.translations;if(row.expanded)expanded05[row.id]=row.expanded}}
+
+import {codes11,units11} from './content/units11';
+for(const u of units11)for(const [i,lang] of codes11.entries()){
+ const id=`${lang}-v011-${u.level.toLowerCase()}`;
+ const n=lang==='en'?1:0;
+ const words=u.rows.map(r=>[r[i],r[n]] as [string,string]);
+ const lesson:Lesson={id,title:u.title,frTitle:u.fr,words,grammar:'Compare the expressions and explain how they convey the intended meaning. Practice paraphrasing.',grammarFr:'Comparez les expressions et expliquez leur sens. Entraînez-vous à reformuler.',question:words[0][1]+' → ?',options:[words[1][0],words[0][0],words[2][0]],answer:1,phrase:words[0][0]};
+ const list=u.level==='A2'?(a2[lang]??=[]):(higher[lang+':'+u.level]??=[]);list.push(lesson);
+ dbTranslations[id]=Object.fromEntries(codes11.map((code,j)=>[code,u.rows.map(r=>[r[i],r[j===i?n:j]] as [string,string])]));
+}
