@@ -15,7 +15,7 @@ def load():
     if model is None: model=WhisperModel(MODEL,device=DEVICE,compute_type=COMPUTE,local_files_only=True)
     return model
 @app.get('/health')
-def health(): return {'ready':model is not None,'model':MODEL,'device':DEVICE,'version':'0.18'}
+def health(): return {'ready':model is not None,'model':MODEL,'device':DEVICE,'version':'0.19'}
 @app.on_event('startup')
 def startup(): load()
 def transcribe(data,language,reference=""):
