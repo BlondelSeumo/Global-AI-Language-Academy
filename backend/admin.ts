@@ -1,0 +1,3 @@
+import {pool} from './db';import {hashPassword,validPassword} from './password';import {randomUUID} from 'node:crypto';
+async function main(){const email=process.env.GALA_ADMIN_EMAIL?.trim().toLowerCase(),password=process.env.GALA_ADMIN_PASSWORD;if(!email||!/^\S+@\S+\.\S+$/.test(email)||!validPassword(password))throw Error('Set GALA_ADMIN_EMAIL and GALA_ADMIN_PASSWORD (12–128 characters)');await pool.query("INSERT INTO users(id,email,name,password_hash,role) VALUES($1,$2,'Administrator',$3,'admin')",[randomUUID(),email,hashPassword(password)]);console.log('Administrator created')}
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>pool.end());

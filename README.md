@@ -1,3 +1,5 @@
+> v0.7: Follow UPGRADE-v0.7.md before using the older v0.6 instructions below. Authentication is now mandatory; browser-only mode is removed.
+
 # Global AI Language Academy 0.6
 Local development only. No authentication yet; do not expose Vite, API or PostgreSQL to the network. One profile per browser/origin; browser ID is not an account. Preserve v0.5 and export progress before upgrade. Use the same Edge browser and localhost:5173. To transfer from another browser use Settings > Import progress.
 

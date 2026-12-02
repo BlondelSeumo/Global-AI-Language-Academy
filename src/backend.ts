@@ -1,8 +1,7 @@
-import {applyDatabaseCatalog} from './curriculum';
-import intro from './content/introductions.json';
-import {load,save,defaults} from './services';
-import type {Profile} from './services';
-let online=false;let id='';let pending:Promise<void>=Promise.resolve();
-export let startupStatus='Offline — bundled curriculum and browser storage';
-export async function initialize(){try{const r=await fetch('/api/catalog',{signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.lessons)||!data.lessons.length)throw Error();applyDatabaseCatalog(data.lessons);if(data.assets?.introductions)Object.assign(intro,data.assets.introductions);id=localStorage.getItem('gala-v06-profile-id')||crypto.randomUUID();localStorage.setItem('gala-v06-profile-id',id);const q=await fetch('/api/profiles/'+id,{signal:AbortSignal.timeout(5000)});if(q.ok){const remote={...defaults,...await q.json()};const local=load();if(JSON.stringify(remote)!==JSON.stringify(local)&&confirm('Database profile differs from browser progress. Load database profile? Cancel keeps browser progress.'))save(remote)}else if(q.status!==404)throw Error();online=true;startupStatus='Database connected — curriculum loaded from PostgreSQL';}catch{startupStatus='Offline or partial connection — browser storage active';}}
-export function syncProfile(p:Profile,report:(s:string)=>void){if(!online)return;const snapshot=JSON.stringify(p);pending=pending.catch(()=>{}).then(async()=>{try{const r=await fetch('/api/profiles/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:snapshot,signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error();report('Database connected — progress saved')}catch{report('Database save failed — progress retained in browser. Restart with API running to sync.')}})}
+import {applyDatabaseCatalog} from './curriculum';import intro from './content/introductions.json';import type {Profile} from './services';
+export type Account={id:string;name:string;email:string;role:'student'|'admin';active:boolean};
+export let startupStatus='Database connected — account loaded';let pending:Promise<void>=Promise.resolve();
+export async function api<T=any>(path:string,method='GET',body?:unknown):Promise<T>{const r=await fetch('/api'+path,{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok){const x=await r.json().catch(()=>null);throw Error(x?.error||`Request failed (${r.status})`)}return r.json()}
+export async function initialize(){const data=await api('/catalog');applyDatabaseCatalog(data.lessons);if(data.assets?.introductions)Object.assign(intro,data.assets.introductions)}
+export function flush(){return pending}
+export function syncProfile(p:Profile,report:(s:string)=>void){const snapshot=JSON.stringify(p);pending=pending.catch(()=>{}).then(async()=>{try{await api('/profile','PUT',JSON.parse(snapshot));report('Database connected — progress saved')}catch{report('Database save failed — export your progress before leaving')}})}

@@ -1,0 +1,1 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {hashPassword,verifyPassword,validPassword} from './password';test('salted password hashes',()=>{const p='long test password';const a=hashPassword(p);assert.notEqual(a,hashPassword(p));assert.ok(verifyPassword(p,a));assert.ok(!verifyPassword('wrong',a));assert.ok(!validPassword('short'))});
