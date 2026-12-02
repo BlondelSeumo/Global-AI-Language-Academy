@@ -15,10 +15,10 @@ def load():
     if model is None: model=WhisperModel(MODEL,device=DEVICE,compute_type=COMPUTE,local_files_only=True)
     return model
 @app.get('/health')
-def health(): return {'ready':model is not None,'model':MODEL,'device':DEVICE,'version':'0.16'}
+def health(): return {'ready':model is not None,'model':MODEL,'device':DEVICE,'version':'0.17'}
 @app.on_event('startup')
 def startup(): load()
-def transcribe(data,language):
+def transcribe(data,language,reference=""):
     if not lock.acquire(blocking=False): raise HTTPException(429,'Speech engine busy')
     try:
         start=time.monotonic()
@@ -41,14 +41,22 @@ def transcribe(data,language):
         except Exception:
             log.exception('Whisper inference failed'); raise HTTPException(422,'Whisper inference failed. Check speech server logs.')
         words=[{'word':w.word.strip(),'start':w.start,'end':w.end,'confidence':w.probability} for s in segments for w in (s.words or []) if w.start is not None and w.end is not None]
-        return {'text':' '.join(s.text.strip() for s in segments).strip(),'language':info.language,'duration':duration,'processingMs':round((time.monotonic()-start)*1000),'words':words,'rms':rms}
+        acoustic=None; acousticError=None
+        if reference and language=='en' and duration<=30:
+            try:
+                from phones import analyze
+                acoustic=analyze(audio,reference)
+            except Exception:
+                log.exception('Phoneme analysis unavailable'); acousticError='Phoneme engine unavailable. Check optional model setup and server logs.'
+        return {'acoustic':acoustic,'acousticError':acousticError,'text':' '.join(s.text.strip() for s in segments).strip(),'language':info.language,'duration':duration,'processingMs':round((time.monotonic()-start)*1000),'words':words,'rms':rms}
     finally: lock.release()
 @app.post('/transcribe')
-async def recognize(request:Request,language:str='auto'):
+async def recognize(request:Request,language:str='auto',reference:str=''):
     if language!='auto' and (len(language)!=2 or not language.isascii() or not language.isalpha()): raise HTTPException(400,'Invalid language')
+    if len(reference)>500: raise HTTPException(400,'Reference too long')
     data=bytearray()
     async for chunk in request.stream():
         data.extend(chunk)
         if len(data)>LIMIT: raise HTTPException(413,'Audio too large')
     if not data: raise HTTPException(400,'Empty audio')
-    return await run_in_threadpool(transcribe,bytes(data),language)
+    return await run_in_threadpool(transcribe,bytes(data),language,reference)
