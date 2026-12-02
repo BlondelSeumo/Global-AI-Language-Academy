@@ -15,7 +15,7 @@ def load():
     if model is None: model=WhisperModel(MODEL,device=DEVICE,compute_type=COMPUTE,local_files_only=True)
     return model
 @app.get('/health')
-def health(): return {'ready':model is not None,'model':MODEL,'device':DEVICE,'version':'0.19'}
+def health(): return {'ready':model is not None,'model':MODEL,'device':DEVICE,'version':'0.20'}
 @app.on_event('startup')
 def startup(): load()
 def transcribe(data,language,reference=""):
@@ -42,6 +42,8 @@ def transcribe(data,language,reference=""):
             log.exception('Whisper inference failed'); raise HTTPException(422,'Whisper inference failed. Check speech server logs.')
         words=[{'word':w.word.strip(),'start':w.start,'end':w.end,'confidence':w.probability} for s in segments for w in (s.words or []) if w.start is not None and w.end is not None]
         acoustic=None; acousticError=None
+        if reference and (language!='en' or duration>30):
+            acousticError='Phoneme feedback requires English and audio up to 30 seconds.'
         if reference and language=='en' and duration<=30:
             try:
                 from phones import analyze
