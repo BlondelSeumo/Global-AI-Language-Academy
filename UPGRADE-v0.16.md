@@ -1,0 +1,4 @@
+# v0.16 — Speech reliability and flexible comparison
+Stop frontend, API and speech service. Back up the existing project and database. Extract over the existing source, preserving .env, speech/.venv and database. No migration required. Run npm install, npm test, npm run build. Restart npm run api, npm run dev and the existing uvicorn command. Check both health endpoints for 0.16.
+
+Browser recordings are converted to mono 16 kHz PCM WAV before upload; the speech service reads that format directly using Python wave, bypassing PyAV for standard PCM. Other formats retain the decoder fallback. Test local recording, WAV upload, and fluency results in Chrome and Edge. If failure persists, share the Python traceback and browser error. Flexible comparison accepts common unambiguous English contractions; strict mode retains literal token comparison. Clear attempt resets the microphone component as well as text. No acoustic pronunciation score is claimed.

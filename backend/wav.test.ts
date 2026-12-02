@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {encodeWav} from '../src/wav';
+test('PCM WAV header and samples',async()=>{const b=await encodeWav(new Float32Array([-1,0,1])).arrayBuffer();const v=new DataView(b);assert.equal(b.byteLength,50);assert.equal(v.getUint32(24,true),16000);assert.equal(v.getUint16(22,true),1);assert.equal(v.getInt16(44,true),-32768);assert.equal(v.getInt16(48,true),32767)});

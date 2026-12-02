@@ -1,4 +1,4 @@
-import os, time, threading, logging, io
+import os, time, threading, logging, io, wave
 import numpy as np
 from fastapi import FastAPI, Request, HTTPException
 from faster_whisper import WhisperModel
@@ -15,14 +15,20 @@ def load():
     if model is None: model=WhisperModel(MODEL,device=DEVICE,compute_type=COMPUTE,local_files_only=True)
     return model
 @app.get('/health')
-def health(): return {'ready':model is not None,'model':MODEL,'device':DEVICE,'version':'0.15'}
+def health(): return {'ready':model is not None,'model':MODEL,'device':DEVICE,'version':'0.16'}
 @app.on_event('startup')
 def startup(): load()
 def transcribe(data,language):
     if not lock.acquire(blocking=False): raise HTTPException(429,'Speech engine busy')
     try:
         start=time.monotonic()
-        try: audio=decode_audio(io.BytesIO(data),sampling_rate=16000)
+        try:
+            if data[:4]==b'RIFF' and data[8:12]==b'WAVE':
+                with wave.open(io.BytesIO(data),'rb') as wav:
+                    if (wav.getnchannels(),wav.getsampwidth(),wav.getframerate())==(1,2,16000):
+                        audio=np.frombuffer(wav.readframes(wav.getnframes()),dtype='<i2').astype(np.float32)/32768.0
+                    else: audio=decode_audio(io.BytesIO(data),sampling_rate=16000)
+            else: audio=decode_audio(io.BytesIO(data),sampling_rate=16000)
         except Exception:
             log.exception('Audio decoding failed (%d bytes)',len(data)); raise HTTPException(422,'Audio decoding failed. Try a WAV file or a new recording.')
         duration=len(audio)/16000
