@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS tutor_messages (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, target text NOT NULL, native text NOT NULL, level text NOT NULL, mode text NOT NULL, role text NOT NULL CHECK(role IN ('user','assistant')), content text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS tutor_messages_context ON tutor_messages(user_id,target,native,level,mode,id);

@@ -36,3 +36,6 @@ GET /api/health; GET /api/catalog; GET /api/lessons?language=ar&level=A1; GET an
 
 ## Acceptance
 Check health, catalog count, all language counts, Arabic speech, previous progress, new completion saved in PostgreSQL, reload, offline fallback and recovery, backup import/export, goal 150, assessment and mastery. In pgAdmin on gala: SELECT id, updated_at, profile->>'name' FROM student_profiles; SELECT language,level,count(*) FROM lessons GROUP BY language,level ORDER BY language,level;
+
+## v0.10
+See [UPGRADE-v0.10.md](UPGRADE-v0.10.md) for real AI tutor configuration and validation.
