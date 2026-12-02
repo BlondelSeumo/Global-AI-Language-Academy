@@ -4,3 +4,6 @@ dist/
 !.env.example
 *.local
 .env
+
+speech/.venv/
+__pycache__/
