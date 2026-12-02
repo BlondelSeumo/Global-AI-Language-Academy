@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {tutorModes,tutorPrompt,scenarios} from '../src/conversation';
+test('scenario modes are unique and legacy modes retained',()=>{assert.equal(new Set(tutorModes).size,tutorModes.length);for(const m of ['conversation','grammar','writing','vocabulary','roleplay'])assert.ok(tutorModes.includes(m));});
+test('scenario prompt retains languages and level',()=>{for(const [mode,label] of Object.entries(scenarios)){const p=tutorPrompt('de','fr','A2',mode);for(const x of ['de','fr','A2',label,'Never infer acoustic pronunciation'])assert.ok(p.includes(x));}});
