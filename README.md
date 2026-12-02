@@ -45,3 +45,6 @@ See [UPGRADE-v0.10.md](UPGRADE-v0.10.md) for real AI tutor configuration and val
 
 ## v0.11
 See [UPGRADE-v0.11.md](UPGRADE-v0.11.md).
+
+## v0.25
+See [UPGRADE-v0.25.md](UPGRADE-v0.25.md) for local HTTPS UAT and public deployment.
