@@ -50,3 +50,12 @@ for(const u of units11)for(const [i,lang] of codes11.entries()){
  const list=u.level==='A2'?(a2[lang]??=[]):(higher[lang+':'+u.level]??=[]);list.push(lesson);
  dbTranslations[id]=Object.fromEntries(codes11.map((code,j)=>[code,u.rows.map(r=>[r[i],r[j===i?n:j]] as [string,string])]));
 }
+
+import {units21} from './content/units21';
+for(const u of units21) for(const [i,lang] of codes11.entries()){
+ const id=`${lang}-v021-${u.key}`, n=lang==='en'?1:0;
+ const words=u.rows.map(r=>[r[i],r[n]] as [string,string]);
+ const lesson:Lesson={id,title:u.title,frTitle:u.fr,words,grammar:'Compare the model sentences. Identify the question, statement or connective and practice a new example.',grammarFr:'Comparez les phrases modèles et créez un nouvel exemple.',question:words[0][1]+' → ?',options:words.map(w=>w[0]),answer:0,phrase:words[0][0]};
+ const list=u.level==='A1'?(curriculum[lang]??=[]):u.level==='A2'?(a2[lang]??=[]):(higher[lang+':'+u.level]??=[]);list.push(lesson);
+ dbTranslations[id]=Object.fromEntries(codes11.map((code,j)=>[code,u.rows.map(r=>[r[i],r[j===i?n:j]] as [string,string])]));
+}

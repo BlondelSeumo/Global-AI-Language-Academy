@@ -1,3 +1,4 @@
+# v0.21: follow UPGRADE-v0.21.md.
 # v0.20: follow UPGRADE-v0.20.md and UAT-v0.20.csv.
 # v0.19: see UPGRADE-v0.19.md for optional acoustic phoneme setup.
 # v0.8: See UPGRADE-v0.8.md for existing installations. Run db:migrate before db:seed for new installations.
